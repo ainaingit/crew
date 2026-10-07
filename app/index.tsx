@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { View, Text, ActivityIndicator, StyleSheet } from 'react-native';
 import { useAuth } from '../auth/AuthContext';
 import { useRouter } from 'expo-router';
+import React from 'react';
 
 export default function Index() {
   const { user, loading } = useAuth();

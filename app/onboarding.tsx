@@ -1,6 +1,7 @@
 import { BlurView } from 'expo-blur'
 import { LinearGradient } from 'expo-linear-gradient'
 import { router } from 'expo-router'
+import React from 'react'
 import { useRef } from 'react'
 import {
   Animated,
@@ -71,7 +72,7 @@ export default function OnboardingScreen() {
             <Animated.View
               key={index}
               style={[
-                StyleSheet.absoluteFillObject,
+                StyleSheet.absoluteFill,
                 { opacity },
               ]}
             >
@@ -80,22 +81,22 @@ export default function OnboardingScreen() {
                 source={image}
                 resizeMode="cover"
                 style={[
-                  StyleSheet.absoluteFillObject,
+                  StyleSheet.absoluteFill,
                   { transform: [{ scale: 1.1 }] },
                 ]}
               />
 
               {/* DYNAMIC BLUR */}
-              <Animated.View style={StyleSheet.absoluteFillObject}>
+              <Animated.View style={StyleSheet.absoluteFill}>
                 <BlurView
                   intensity={0}
                   tint="dark"
-                  style={StyleSheet.absoluteFillObject}
+                  style={StyleSheet.absoluteFill}
                 />
                 <Animated.View
                   pointerEvents="none"
                   style={[
-                    StyleSheet.absoluteFillObject,
+                    StyleSheet.absoluteFill,
                     {
                       opacity: blurIntensity.interpolate({
                         inputRange: [0, 30],
@@ -107,7 +108,7 @@ export default function OnboardingScreen() {
                   <BlurView
                     intensity={30}
                     tint="dark"
-                    style={StyleSheet.absoluteFillObject}
+                    style={StyleSheet.absoluteFill}
                   />
                 </Animated.View>
               </Animated.View>
@@ -118,7 +119,7 @@ export default function OnboardingScreen() {
         {/* GRADIENT */}
         <LinearGradient
           colors={['rgba(0,0,0,0.15)', 'rgba(0,0,0,0.9)']}
-          style={StyleSheet.absoluteFillObject}
+          style={StyleSheet.absoluteFill}
         />
 
         {/* SLIDES */}
