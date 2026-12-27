@@ -9,7 +9,18 @@ export default function RootLayout() {
         screenOptions={{
           headerShown: false,
         }}
-      />
+      >
+       <Stack.Screen name="index" />
+
+        {/* Login screen */}
+        <Stack.Screen
+          name="login"
+          options={{
+            animation: 'fade',
+          }}
+        />
+
+      </Stack>
     </AppProviders>
   )
 }
