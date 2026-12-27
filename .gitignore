@@ -3,6 +3,8 @@
 # dependencies
 node_modules/
 supabase_config.txt
+.env.local
+
 
 # Expo
 .expo/
