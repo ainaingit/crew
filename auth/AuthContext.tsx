@@ -32,16 +32,31 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     // Restore the initial session and listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (event, session) => {
-        // Clear cached data when the user signs out
+        const currentUser = session?.user ?? null
+
+        // Clear queries and mutations when the user signs out
         if (event === 'SIGNED_OUT') {
           queryClient.clear()
+
+          // Verify cache cleanup in development
+          if (__DEV__) {
+            console.log('[Auth] Query cache:', queryClient.getQueryCache().getAll().length)
+            console.log('[Auth] Mutation cache:', queryClient.getMutationCache().getAll().length)
+          }
         }
 
-        // Update the current user
-        setUser(session?.user ?? null)
+        // Update the authenticated user
+        setUser(currentUser)
 
-        // Mark the initial session check as complete
+        // Finish the initial session check
         setLoading(false)
+
+        // Log auth changes without exposing credentials or tokens
+        if (__DEV__) {
+          console.log('[Auth] Event:', event)
+          console.log('[Auth] User ID:', currentUser?.id ?? null)
+          console.log('[Auth] Is authenticated:', !!currentUser)
+        }
       }
     )
 
@@ -56,17 +71,25 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       password,
     })
 
-    // Let the calling component handle authentication errors
     if (error) throw error
+
+    // The auth listener will update the user state
+    if (__DEV__) {
+      console.log('[Auth] Sign-in successful')
+    }
   }
 
   // Sign out the current user
   const signOut = async () => {
     const { error } = await supabase.auth.signOut()
 
+    // Keep errors available to the calling screen
     if (error) throw error
 
-    // The auth listener will reset the user and clear the cache
+    // The auth listener handles user state and cache cleanup
+    if (__DEV__) {
+      console.log('[Auth] Sign-out successful')
+    }
   }
 
   return (
@@ -76,11 +99,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   )
 }
 
-// Access authentication state from any component inside AuthProvider
+// Access authentication state from components inside AuthProvider
 export const useAuth = () => {
   const ctx = useContext(AuthContext)
 
-  // Ensure the hook is used inside the AuthProvider
+  // Ensure the hook is used inside AuthProvider
   if (!ctx) {
     throw new Error('useAuth must be used within AuthProvider')
   }
