@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Redirect, router } from 'expo-router'
 import {
   ActivityIndicator,
@@ -12,11 +13,22 @@ import { useAuth } from '../../auth/AuthContext'
 export default function Index() {
   const { user, loading } = useAuth()
 
+  // Log the authentication state when it changes
+  useEffect(() => {
+    if (!__DEV__ || loading) return
+
+    if (user) {
+      console.log('[Welcome] User is authenticated:', user.id)
+    } else {
+      console.log('[Welcome] No active session')
+    }
+  }, [user, loading])
+
   // Wait for Supabase to restore the initial session
   if (loading) {
     return (
       <View style={styles.container}>
-        <ActivityIndicator size="large" color="#810505" />
+        <ActivityIndicator size="large" color="#000000" />
       </View>
     )
   }
@@ -33,7 +45,9 @@ export default function Index() {
         accessibilityRole="button"
         accessibilityLabel="Continue to login"
         onPress={() => router.push('/login')}
-        style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
+        style={({ pressed }) => ({
+          opacity: pressed ? 0.6 : 1,
+        })}
       >
         <Text style={styles.logo}>CREW</Text>
       </Pressable>
