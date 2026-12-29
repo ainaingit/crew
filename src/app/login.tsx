@@ -68,7 +68,7 @@ export default function Login() {
 
   // Redirect authenticated users to the main tabs
   if (user) {
-    return <Redirect href="(tabs)" />
+    return <Redirect href="/(tabs)/home" />
   }
 
   return (

@@ -35,7 +35,7 @@ export default function Index() {
 
   // Redirect authenticated users to the main tabs
   if (user) {
-    return <Redirect href="/(tabs)" />
+    return <Redirect href="/(tabs)/home" />
   }
 
   // Open the login screen when the Crew logo is pressed

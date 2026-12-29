@@ -7,7 +7,7 @@ export default function RootLayout() {
     <AppProviders>
       <Stack
         screenOptions={{
-          headerShown: false, // hide all header from the parents stack 
+          headerShown: true, // hide all header from the parents stack 
         }}
       >
        <Stack.Screen name="index" />
